@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>로그인</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+	<div class="container" style="max-width: 420px; padding-top: 64px;">
+		<h3 class="mb-4 text-center">로그인</h3>
+
+		<div class="card shadow-sm">
+			<div class="card-body">
+				<div th:if="${param.error}" class="alert alert-danger" role="alert">
+					이메일 또는 비밀번호가 올바르지 않습니다.
+				</div>
+
+				<form th:action="@{/login}" method="post">
+					<!-- Spring Security CSRF 토큰 -->
+					<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+					<div class="mb-3">
+						<label class="form-label">이메일</label>
+						<input type="email" class="form-control" name="email" required autofocus />
+					</div>
+
+					<div class="mb-3">
+						<label class="form-label">비밀번호</label>
+						<input type="password" class="form-control" name="password" required />
+					</div>
+
+					<button class="btn btn-primary w-100" type="submit">로그인</button>
+				</form>
+
+				<div class="mt-3 text-muted small">
+					초기 계정: <span class="text-decoration-underline">test@example.com</span> / <span class="text-decoration-underline">test1234</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>
+

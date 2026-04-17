@@ -1,0 +1,8 @@
+com\diti\study\user\UserRepository.class
+com\diti\study\security\CustomUserDetailsService.class
+com\diti\study\security\CustomUserDetails.class
+com\diti\study\user\User.class
+com\diti\study\security\SecurityConfig.class
+com\diti\study\StudyApplication.class
+com\diti\study\web\AuthPageController.class
+com\diti\study\user\UserInitializer.class
